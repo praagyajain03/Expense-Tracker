@@ -15,15 +15,15 @@ class Expense:
         self.date = date
 
     def to_dict(self):
-        return {"id" : self.id,
-                "description" : self.description,
-                "amount" : self.amount,
-                "category" : self.category,
-                "date" : self.date}
+        return {"Id" : self.id,
+                "Description" : self.description,
+                "Amount" : self.amount,
+                "Category" : self.category,
+                "Date" : self.date}
 
 
 class ExpenseManager:
-    def __init__(self, filename="expenses.json"): 
+    def __init__(self, filename=r"C:\Users\My Pc\Documents\python\Expense Tracker Project\expenses.json"): 
         self.filename = filename
         self.expenses = []
         self.load_expenses()
@@ -35,7 +35,7 @@ class ExpenseManager:
 
     def delete_expense(self, id):
         for expense in self.expenses:
-            if expense["id"] == id:
+            if expense["Id"] == id:
                 self.expenses.remove(expense)
                 self.save_expenses()
                 return True
@@ -43,34 +43,35 @@ class ExpenseManager:
 
     def search_expenses(self, description=None, date=None, id=None, category=None):
         temp = []
-        for expense in self.expenses:
-            if date is not None:
-                if expense["date"] == date:
-                    temp.append(expense)
 
-            if id is not None:
-                if expense["id"] == id:
+        if date is not None:
+            if expense["date"] == date:
+                temp.append(expense)
+
+        if id:
+            for expense in self.expenses:
+                if expense["Id"] == id:
                     temp.append(expense)
                     return temp
 
-            if category is not None:
-                if expense["category"] == category:
-                    temp.append(expense)
+        if category is not None:
+            if expense["category"] == category:
+                temp.append(expense)
 
-            if description is not None:
-                if expense["description"] == description:
-                    temp.append(expense)
+        if description is not None:
+            if expense["description"] == description:
+                temp.append(expense)
 
         return temp
 
     def load_expenses(self):
-        if os.path.exists("expenses.json"):
-            with open("expenses.json") as file:
+        if os.path.exists(self.filename):
+            with open(self.filename) as file:
                 self.expenses = json.load(file)
 
         else:
             self.expenses = []
 
     def save_expenses(self):
-        with open("expenses.json", "w") as file:
+        with open(self.filename, "w") as file:
             json.dump(self.expenses, file, indent=4) 

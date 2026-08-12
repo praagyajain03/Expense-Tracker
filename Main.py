@@ -16,7 +16,7 @@ while keep_going:
     match user_input:
         case 1:
             description = input("Enter Description: ").strip()
-            amount = int_check("Enter Amount: ")
+            amount = int_check("Enter Amount: ", 0)
             catagory = input("Enter Catagory: ").strip()
 
             while True:
@@ -32,30 +32,32 @@ while keep_going:
             print(f"\nSuccessfully Added Expense: {description} with ID: {len(Manager.expenses)}\n")
 
         case 2:
-            print("Select What to search expense with")
-            print("1. ID\n2. Description \n3. Date\n4. Catagory")
-            search_param = int_check("Enter your Choice: ", 1, 4)
-            match search_param:
-                case 1:
-                    _ = int_check("Enter ID: ")
-                    results = Manager.search_expenses(id=_)
-                case 2:
-                    _ = input("Enter Description: ").strip()
-                    results = Manager.search_expenses(description=_)
-                case 3:
-                    _ = input("Enter Date: ").strip()
-                    results = Manager.search_expenses(date=_)
-                case 4:
-                    _ = input("Enter Catagory: ").strip()
-                    results = Manager.search_expenses(catagory=_)
+            print("Please choose what to Search Expenses with \n")
 
-            print()
-            if results:
-                for expense in results:
-                    for key, value in expense.items():
-                        print(f"{key.capitalize()} : {value}", end="\n\n")
-            else:
-                print("No Search Results")
+            print("ID?")
+            search_id = int_check("1. Yes\n2. No\nChoose: ", 1, 2)
+            if search_id == 2:
+                print("Description?")
+                search_description = int_check("1. Yes\n2. No\nChoose: ", 1, 2)
+
+                print("Catagory?")
+                search_catagory = int_check("1. Yes\n2. No\nChoose: ", 1, 2)
+
+                print("Date")
+                search_date = int_check("1. Yes\n2. No\nChoose: ", 1, 2)
+
+            if search_id == 1:
+                id = int_check("Please enter ID: ", 1)
+                print()
+                results = Manager.search_expenses(id=id)
+                if results:
+                    for key, value in results[0].items():
+                        print(f"{key.capitalize()} : {value}")
+                else:
+                    print("No Search Results Found")
+                print()
+                
+
 
     _ = input("Would you Like to Continue (Y/N)?: ").upper()
     if _ == "N":
