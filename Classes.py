@@ -15,11 +15,11 @@ class Expense:
         self.date = date
 
     def to_dict(self):
-        return {"Id" : self.id,
-                "Description" : self.description,
-                "Amount" : self.amount,
-                "Category" : self.category,
-                "Date" : self.date}
+        return {"id" : self.id,
+                "description" : self.description,
+                "amount" : self.amount,
+                "category" : self.category,
+                "date" : self.date}
 
 
 class ExpenseManager:
@@ -35,7 +35,7 @@ class ExpenseManager:
 
     def delete_expense(self, id):
         for expense in self.expenses:
-            if expense["Id"] == id:
+            if expense["id"] == id:
                 self.expenses.remove(expense)
                 self.save_expenses()
                 return True
@@ -44,25 +44,36 @@ class ExpenseManager:
     def search_expenses(self, description=None, date=None, id=None, category=None):
         temp = []
 
-        if date is not None:
-            if expense["date"] == date:
-                temp.append(expense)
-
         if id:
+            temp.append({"parameter" : "id"})
             for expense in self.expenses:
-                if expense["Id"] == id:
+                if expense["id"] == id:
                     temp.append(expense)
                     return temp
 
-        if category is not None:
-            if expense["category"] == category:
-                temp.append(expense)
+        if description:
+            temp.append({"parameter" : "description"})
+            for expense in self.expenses:
+                if description in expense["description"]:
+                    temp.append(expense)
+            return temp
 
-        if description is not None:
-            if expense["description"] == description:
-                temp.append(expense)
 
-        return temp
+        if category:
+            temp.append({"parameter" : "catagory"})
+            for expense in self.expenses:
+                if expense["category"] == category:
+                    temp.append(expense)
+            return temp
+
+        if date:
+            temp.append({"parameter" : "date"})
+            for expense in self.expenses:
+                if expense["date"] == date:
+                    temp.append(expense)
+            return temp
+
+
 
     def load_expenses(self):
         if os.path.exists(self.filename):
