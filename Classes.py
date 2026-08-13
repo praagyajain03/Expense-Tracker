@@ -3,7 +3,15 @@ import os
 
 class Expense:
 
-    id = 0
+    if os.path.exists(r"C:\Users\My Pc\Documents\python\Expense Tracker Project\expenses.json"):
+        with open(r"C:\Users\My Pc\Documents\python\Expense Tracker Project\expenses.json") as file:
+            try:
+                entries = json.load(file)
+                id = len(entries)
+            except json.decoder.JSONDecodeError:
+                id = 0
+    else:
+        id = 0
 
     def __init__(self, description, amount, category, date):
         Expense.id += 1
@@ -78,7 +86,10 @@ class ExpenseManager:
     def load_expenses(self):
         if os.path.exists(self.filename):
             with open(self.filename) as file:
-                self.expenses = json.load(file)
+                try: 
+                    self.expenses = json.load(file)
+                except json.decoder.JSONDecodeError:
+                    self.expenses = []
 
         else:
             self.expenses = []
