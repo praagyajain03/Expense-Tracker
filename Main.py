@@ -51,6 +51,7 @@ while keep_going:
             print(f"\nSuccessfully Added Expense: {description} with ID: {len(Manager.expenses)}\n")
 
         case 2:
+            id_check = False
             print("Please choose what to Search Expenses with \n")
 
             print("ID?")
@@ -69,18 +70,20 @@ while keep_going:
             if search_id == 1:
                 id = int_check("Please enter ID: ", 1)
                 search_results("id", id)
+                id_check = True
 
-            if search_description == 1:
-                description = input("Please Enter the Description: ").strip()
-                search_results("description", description)
+            if not id_check:
+                if search_description == 1:
+                    description = input("Please Enter the Description: ").strip()
+                    search_results("description", description)
 
-            if search_catagory == 1:
-                category = input("Please Enter the Catagory: ").strip()
-                search_results("category", category)
+                if search_catagory == 1:
+                    category = input("Please Enter the Catagory: ").strip()
+                    search_results("category", category)
 
-            if search_date == 1:
-                date = input("Please Enter the Date: ").strip()
-                search_results("date", date)
+                if search_date == 1:
+                    date = input("Please Enter the Date: ").strip()
+                    search_results("date", date)
 
                 
 
