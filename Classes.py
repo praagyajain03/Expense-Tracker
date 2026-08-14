@@ -1,16 +1,28 @@
 import json
 import os
 
-class Expense:
-
+def file_method(val):
     if os.path.exists(r"C:\Users\My Pc\Documents\python\Expense Tracker Project\expenses.json"):
         with open(r"C:\Users\My Pc\Documents\python\Expense Tracker Project\expenses.json") as file:
             try:
                 entries = json.load(file)
-                id = len(entries)
             except json.decoder.JSONDecodeError:
-                id = 0
+                return False
+            else:
+                if val == "id":
+                    final_dict = entries[len(entries)-1]
+                    id = final_dict["id"]
+                    return id
+                if val == "expenses":
+                    return entries
+
     else:
+        return False
+
+class Expense:
+
+    id = file_method("id")
+    if not id:
         id = 0
 
     def __init__(self, description, amount, category, date):
@@ -84,15 +96,11 @@ class ExpenseManager:
 
 
     def load_expenses(self):
-        if os.path.exists(self.filename):
-            with open(self.filename) as file:
-                try: 
-                    self.expenses = json.load(file)
-                except json.decoder.JSONDecodeError:
-                    self.expenses = []
-
-        else:
+        expenses= file_method("expenses")
+        if not expenses:
             self.expenses = []
+        else:
+            self.expenses = expenses
 
     def save_expenses(self):
         with open(self.filename, "w") as file:
